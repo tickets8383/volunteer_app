@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Signups</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Community Event Volunteers</h1>
+        <a href="{{ url_for('add') }}" class="btn">Add New Volunteer</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>Event Name</th>
+                    <th>Volunteer Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for signup in signups %}
+                <tr>
+                    <td>{{ signup[1] }}</td>
+                    <td>{{ signup[2] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="2">No volunteers have signed up yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
